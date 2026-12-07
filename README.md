@@ -1,8 +1,15 @@
 # RedBrick local editor for 3D Slicer
 
+![RedBrick](Resources/RedBrick.png)
+
 Use RedBrick's task export format to edit segmentation labels locally in Slicer,
 then import, review, and submit in RedBrick. The plugin has no SDK, login, API,
 upload, or submission logic.
+
+The RedBrick module provides workspace and task selection, taxonomy-based label
+creation, segmentation editing, local export, and crash recovery.
+
+Licensed under the [MIT License](LICENSE).
 
 ## Install
 
@@ -44,6 +51,14 @@ Undo/Redo has the tooltip **Open in external viewer**.
 Closing a task, switching tasks, or closing Slicer's main window prompts with
 **Export**, **Discard**, and **Cancel** only when labels have unsaved changes.
 A failed export keeps the task open. Force-quitting cannot show the dialog.
+
+## Screenshots
+
+The screenshots below use a generated synthetic phantom, not patient data.
+
+![Taxonomy label editing with unsaved changes](Resources/editing.png)
+
+![Successful local export clears unsaved changes](Resources/exported.png)
 
 ## Files and format
 
