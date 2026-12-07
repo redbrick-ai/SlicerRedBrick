@@ -1,0 +1,124 @@
+# RedBrick local editor for 3D Slicer
+
+Use RedBrick's task export format to edit segmentation labels locally in Slicer,
+then import, review, and submit in RedBrick. The plugin has no SDK, login, API,
+upload, or submission logic.
+
+## Install
+
+For a packaged release, download the archive matching your Slicer revision,
+operating system, and architecture from
+[GitHub Releases](https://github.com/redbrick-ai/SlicerRedBrick/releases).
+Use **Extensions Manager → Install from file**, then restart Slicer.
+
+For development from source:
+
+In Slicer, add this directory under **Edit → Application Settings → Modules →
+Additional module paths**, then restart:
+
+```
+/absolute/path/to/redbrick-app/integrations/slicer/RedBrick
+```
+
+Select **Segmentation → RedBrick**. No pip installation is needed.
+
+## Workflow
+
+The browser feature is opt-in: run
+`localStorage.setItem('rb.externalCheckout', '1')` in the site's browser console
+and reload. Use Chrome or Edge and editable labeling mode. The button beside
+Undo/Redo has the tooltip **Open in external viewer**.
+
+1. In RedBrick, choose **View in external editor** and a workspace folder.
+   Fresh images work without creating placeholder labels.
+2. In Slicer, choose that same parent folder with **Choose workspace…**. The
+   dropdown refreshes every two seconds; selecting a task opens it immediately.
+   Slicer remembers the folder and ignores folders containing only cached images.
+3. Choose a series and a taxonomy class, then **Create label**. Edit existing
+   segments directly in the Segment Editor list. The generic Add button is hidden.
+4. **Export** saves the labels locally in RedBrick's task format. It is enabled
+   only with unsaved changes. The task name also shows **Unsaved changes** until
+   export succeeds.
+5. In RedBrick, **Import changes**, review the labels, and submit.
+
+Closing a task, switching tasks, or closing Slicer's main window prompts with
+**Export**, **Discard**, and **Cancel** only when labels have unsaved changes.
+A failed export keeps the task open. Force-quitting cannot show the dialog.
+
+## Files and format
+
+Each task folder contains:
+
+- `task.json`: the existing RedBrick task export structure, including `name`,
+  `taskId`, `series`, `items`, `segmentations`, and `segmentMap`. A `checkoutId`
+  ties the files to the active editing session.
+- `taxonomy.json`: the entire project taxonomy, including classes, colors,
+  attributes, and archived definitions.
+- `images/`: original downloaded images, or a NIfTI volume for sources such as AltaDB.
+- `labels/`: existing or edited integer NIfTI masks. Fresh exports have no masks.
+
+The browser uses the labeling tool's shared `taskExport` conversion. It does not
+write Slicer color tables, empty masks, reference copies, a separate manifest,
+or a separate segment mapping JSON. Slicer derives its editing grid and palette
+from the image, task JSON, and taxonomy. On Export, it saves NIfTI masks and
+updates `segmentations` and `segmentMap` in `task.json`, preserving the other
+exported task fields.
+
+For example, a series after editing has:
+
+```json
+{
+  "name": "CT",
+  "items": ["images/0-CT/0001-image.nii.gz"],
+  "segmentations": "labels/0.nii.gz",
+  "segmentMap": {
+    "1": {
+      "id": "12345678-1234-4234-8234-123456789abc",
+      "category": "Liver"
+    }
+  }
+}
+```
+
+Segment map keys are mask voxel values. IDs preserve label identity; categories
+come from the taxonomy. Slicer creates IDs locally for new labels. Existing
+label attributes remain intact; attribute editing and non-segmentation annotation
+editing remain in RedBrick. Only active segmentation classes are offered for
+new labels. RedBrick validates categories, IDs, voxel values, and image geometry
+before saving imported changes as a draft. Changed masks are decompressed once for
+validation and reused for display, with one voxel-validation pass and no SHA-256
+file hashing. Reference geometry comes directly from the loaded image. Imported
+labels replace the editable labelset without reloading the task or image views.
+
+Native scalar images and one DICOM series per task series are supported. Do not
+crop, resample, or transform the grid. Overlapping segments/groups are not
+supported by this integration. Only `task.json` exports are supported. Re-export older tasks from RedBrick.
+
+## Crash recovery
+
+Every 15 seconds Slicer backs up changed labels in the task folder's hidden
+`.slicer-recovery/` directory. Snapshots include all editable series and label
+identities. Each replaces the previous snapshot atomically, without modifying
+exported files or marking the work as exported. A crash can lose edits since
+the last completed backup; backup failures appear in the module status.
+
+Reopen the same task after a crash to restore the backup, then Export when ready.
+Recovery requires the original checkout and unchanged exported files. A backup
+from a replaced checkout is not applied to the new checkout.
+
+## File retention
+
+- Successful Slicer Export, explicit Slicer Discard, or declining recovery removes
+  that checkout's recovery snapshot.
+- Successful RedBrick import keeps `task.json`, `taxonomy.json`, and `labels/` locally.
+  Explicit discard or starting another checkout refreshes/removes those editable files.
+- `images/` stays on disk. Subsequent checkouts reuse non-empty image files and
+  download only missing/empty ones. Delete cached images to force another download.
+- RedBrick does not delete `.slicer-recovery/`. Old snapshots have no expiry and
+  can be removed manually, but cannot be automatically recovered after their
+  original checkout is removed.
+
+## Releases
+
+The monorepo remains the source of truth. See [RELEASING.md](RELEASING.md) for
+package builds, publishing, credential setup, and rollback.

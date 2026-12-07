@@ -1,0 +1,18 @@
+{
+  "version": "0.1.0",
+  "sourceCommit": "adad4212f39d4d3ee4c0e95a20a26ca117aaadf5",
+  "slicerVersion": "5.13.0",
+  "slicerRevision": "34879",
+  "repository": "https://github.com/redbrick-ai/SlicerRedBrick",
+  "files": {
+    "CMakeLists.txt": "859ecdc406b90770fa3c06b75f89c9b0a9865170ef5f6561920c03594dd8228f",
+    "README.md": "91724ba96d57c2597cac3d9aacbecc273df9d18a3d7ed53c81dc9223a5680e19",
+    "LICENSE": "b979eae35cc3bc19fb1c65f736ae190148af10a88545a98826c3a1dbab4266b4",
+    "RELEASING.md": "4405197c30be25cd35e948ab31dacd1f0313defb4492a23dccec8974a6e29775",
+    "RedBrick/CMakeLists.txt": "632e49c86f234a21dc5892a6931915f2de565828ca9d99f0a4540363b7312439",
+    "RedBrick/RedBrick.py": "4316f3ef3116bd5980dfcf4346e9821a106bc7cfb3ea79ac5ef757308b9ad5cd",
+    "RedBrick/RedBrickLib/__init__.py": "c222d2e2749c07ab0db38d01c13606d0bce46c6c6d409c49dda6f7d13a693135",
+    "RedBrick/RedBrickLib/annotations.py": "8b5014762ff86279f99a0f96c48e13fb9d7bb4f3b6b628abb777958818b22e1a",
+    "RedBrick/RedBrickLib/scene.py": "b1e15bdd115791e806e2799e13ba79d26a62c6a416493f8a81be270eee5fd2d2"
+  }
+}
