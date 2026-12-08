@@ -11,6 +11,31 @@ creation, segmentation editing, local export, and crash recovery.
 
 Licensed under the [MIT License](LICENSE).
 
+## What is RedBrick AI?
+
+[RedBrick AI](https://www.redbrickai.com/) is a commercial, web-based platform
+for annotating medical images such as CT and MRI scans. Teams use it to organize
+annotation tasks, define labeling taxonomies, and review annotations for quality
+control. See the [RedBrick AI documentation](https://docs.redbrickai.com/) for
+project setup, annotation, and review workflows.
+
+## Why use this extension?
+
+This extension connects a RedBrick annotation workflow to Slicer's local
+Segment Editor. It is useful when a team manages tasks and reviews in RedBrick,
+but an annotator wants to use Slicer's segmentation tools and 3D views to create
+or refine labels. It carries the exported taxonomy colors and label identities
+through local editing, so results can be imported back into the original task.
+
+For example, export a CT task from RedBrick, create a label from its taxonomy in
+Slicer, refine the segmentation, and export the result. Return to RedBrick to
+import it, review it, and submit the task. See the [workflow below](#workflow).
+
+The end-to-end workflow requires access to a RedBrick project and its external
+editor export feature. The extension itself is MIT-licensed and operates on
+local exported files without signing into RedBrick or contacting its servers.
+It does not replace RedBrick's task assignment, review, or submission tools.
+
 ## Install
 
 For a packaged release, download the archive matching your Slicer revision,

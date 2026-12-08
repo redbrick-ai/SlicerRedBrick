@@ -1,19 +1,19 @@
 {
-  "version": "0.1.1",
-  "sourceCommit": "f27294c2f692baa992ff1c966bb9dcb30c840d75",
+  "version": "0.1.2",
+  "sourceCommit": "3062a4f613cf67bdd0e8640bb0b151f4427a789b",
   "slicerVersion": "5.13.0",
   "slicerRevision": "34879",
   "repository": "https://github.com/redbrick-ai/SlicerRedBrick",
   "files": {
     "CMakeLists.txt": "494b4294a2b14179b4aaf1dc9b06f0e8acec190c743831ec9337de1c90f563af",
-    "README.md": "1ae4196aa7b5cdfe517e84bb28ee4de203ab2d15d4b66b6418ad348e43fa8691",
+    "README.md": "9e07792aeaed5362c9c968d59cafb3f57da085cc2172e835d9e02e92950172e5",
     "LICENSE": "b979eae35cc3bc19fb1c65f736ae190148af10a88545a98826c3a1dbab4266b4",
     "RELEASING.md": "4405197c30be25cd35e948ab31dacd1f0313defb4492a23dccec8974a6e29775",
     "Resources/RedBrick.png": "3ddaeedbd47186d769ff2d327bedfcbedd9beb5065224422ff08ddf7b3148823",
     "Resources/editing.png": "bff157aef2b686ba1897270f9c726262ae6d6209ea7a9d3f647c610ce12a6f34",
     "Resources/exported.png": "3eb1f52b9d1a08d709a8519abd02628def191b21c1dc2f01d93429ff85299c79",
     "RedBrick/CMakeLists.txt": "632e49c86f234a21dc5892a6931915f2de565828ca9d99f0a4540363b7312439",
-    "RedBrick/RedBrick.py": "4316f3ef3116bd5980dfcf4346e9821a106bc7cfb3ea79ac5ef757308b9ad5cd",
+    "RedBrick/RedBrick.py": "2f5ec8f1e62253f76c3f277239f05eada0ae88ef4ca883402f013248b0ca3238",
     "RedBrick/RedBrickLib/__init__.py": "c222d2e2749c07ab0db38d01c13606d0bce46c6c6d409c49dda6f7d13a693135",
     "RedBrick/RedBrickLib/annotations.py": "8b5014762ff86279f99a0f96c48e13fb9d7bb4f3b6b628abb777958818b22e1a",
     "RedBrick/RedBrickLib/scene.py": "b1e15bdd115791e806e2799e13ba79d26a62c6a416493f8a81be270eee5fd2d2"

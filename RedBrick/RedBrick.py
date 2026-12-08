@@ -17,8 +17,17 @@ class RedBrick(ScriptedLoadableModule):
         self.parent.dependencies = ["Segmentations", "DICOM"]
         self.parent.contributors = ["RedBrick AI"]
         self.parent.helpText = (
-            "Choose your RedBrick workspace folder and a task, edit the exported "
-            "labels, and export them locally. Import, review, and submit in RedBrick."
+            '<p><a href="https://www.redbrickai.com/">RedBrick AI</a> is a '
+            "web-based medical image annotation platform for task management, "
+            "labeling taxonomies, and annotation review.</p>"
+            "<p>This extension lets RedBrick annotators use Slicer's Segment Editor "
+            "and 3D views to create or refine exported labels locally. Choose your "
+            "workspace folder and task, edit, and export. Return to RedBrick to "
+            "import, review, and submit. Access to a RedBrick project is required "
+            "for that workflow; the extension itself has no login or network calls.</p>"
+            '<p><a href="https://github.com/redbrick-ai/SlicerRedBrick#workflow">'
+            'Extension workflow</a> | <a href="https://docs.redbrickai.com/">'
+            "RedBrick documentation</a></p>"
         )
         self.parent.acknowledgementText = ""
 
