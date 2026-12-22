@@ -4,36 +4,28 @@ The RedBrick monorepo is the source of truth. `redbrick-ai/SlicerRedBrick` is a
 release mirror; make changes under `integrations/slicer/`, not directly in the
 mirror. Each published snapshot records the monorepo commit in `release.json`.
 
-## One-time GitHub setup
+## Automatic releases
 
-1. Create the public repository `redbrick-ai/SlicerRedBrick` without an initial
-   README or license. The first release initializes `main` with only integration
-   files. No monorepo history is pushed.
-2. Create a fine-grained GitHub token restricted to that repository with
-   **Contents: read and write**. Store it as `SLICER_RELEASE_TOKEN` in the
-   monorepo's `slicer-release` environment (or repository Actions secrets).
-   The built-in `GITHUB_TOKEN` cannot write to another repository. Do not store
-   a personal token in source code. Renew the token before its expiration.
-3. Configure the `slicer-release` environment's deployment branch policy to
-   allow your release branches. Optional required reviewers can gate publishing.
-4. Merge `.github/workflows/slicer-release.yml` and the release scripts into the
-   monorepo's default branch so **Run workflow** is available in Actions.
+Pushes to master that change `integrations/slicer/**` or
+`.github/workflows/slicer-release.yml` trigger **Release SlicerRedBrick**.
+You can also run it manually on master. Each run checks out only the integration,
+builds the extension, syncs the source snapshot to the public mirror, and
+publishes the packages on [GitHub Releases](https://github.com/redbrick-ai/SlicerRedBrick/releases).
+No separate mirror workflow is needed.
 
-## Build and publish
+The workflow uses version `1.0.<GitHub run number>`. A retry keeps the same
+version. To change the target Slicer build, update both SLICER_VERSION and
+SLICER_REVISION in the workflow using Help → About, then update the installation
+guide in Mintlify. Each release targets one exact revision.
 
-Open **Actions → Release SlicerRedBrick → Run workflow** in the monorepo.
-Choose the source branch and provide:
+## Credentials
 
-- `version`: extension version, such as `0.1.0` or `0.1.0-rc.1`.
-- `slicer_version`: exact target Slicer version, such as `5.10.0`.
-- `slicer_revision`: numeric repository revision from that Slicer build's About
-  dialog. Version alone is insufficient, especially for preview builds.
-- `publish`: leave off to build downloadable Actions artifacts only; enable to
-  sync source and publish a GitHub release after the build succeeds.
+Keep SLICER_RELEASE_TOKEN in the monorepo's slicer-release environment.
+Use a fine-grained token with Contents read/write restricted to
+redbrick-ai/SlicerRedBrick. The built-in GitHub token cannot write to the mirror.
+Allow deployments from master and renew the token before expiry.
 
-Use the target version/revision actually installed by your customers. The
-workflow does not infer or certify compatibility. One extension release targets
-one Slicer revision. Use a new extension version for a different target revision.
+## Package contents
 
 The workflow packages Linux amd64, Windows amd64, macOS Intel, and macOS Apple
 Silicon in one job. This extension contains Python source only, so packaging is
@@ -41,7 +33,7 @@ platform-independent. Each archive has platform/revision metadata and the
 platform-specific install layout expected by Slicer. Native extensions added
 later would require native builds instead of this packaging approach.
 
-The artifact includes:
+The local build bundle includes:
 
 - `packages/*.tar.gz`: installable extensions, not source archives.
 - `packages/SHA256SUMS`: package hashes.
@@ -64,7 +56,7 @@ in the monorepo.
 ## Customer installation and rollback
 
 Download the archive matching the customer's Slicer revision, OS, and CPU from
-GitHub Releases. In Slicer use **Extensions Manager → Install from file**, then
+[GitHub Releases](https://github.com/redbrick-ai/SlicerRedBrick/releases). In Slicer use **Extensions Manager → Install from file**, then
 restart. Remove any manually configured RedBrick additional-module path first
 to avoid loading two copies. Customers can uninstall/reinstall a previous release
 package for the same Slicer build to roll back. Keep old releases available.

@@ -56,9 +56,8 @@ Select **Segmentation → RedBrick**. No pip installation is needed.
 
 ## Workflow
 
-The browser feature is opt-in: run
-`localStorage.setItem('rb.externalCheckout', '1')` in the site's browser console
-and reload. Use Chrome or Edge and editable labeling mode. The button beside
+Enable **View in external editor** in the project's general settings and save.
+Use Chrome or Edge and open an editable task. The button beside
 Undo/Redo has the tooltip **Open in external viewer**.
 
 1. In RedBrick, choose **View in external editor** and a workspace folder.
@@ -151,9 +150,11 @@ from a replaced checkout is not applied to the new checkout.
 - Successful Slicer Export, explicit Slicer Discard, or declining recovery removes
   that checkout's recovery snapshot.
 - Successful RedBrick import keeps `task.json`, `taxonomy.json`, and `labels/` locally.
-  Explicit discard or starting another checkout refreshes/removes those editable files.
-- `images/` stays on disk. Subsequent checkouts reuse non-empty image files and
-  download only missing/empty ones. Delete cached images to force another download.
+  A new checkout replaces the task after preparing its images and masks.
+  Explicit discard removes the active checkout's editable files.
+- `images/` stays on disk. Checkout reuses images when the ordered source paths
+  match, ignoring URL query parameters and fragments. If a file is replaced at
+  the same path, delete its cached copy to force a fresh download.
 - RedBrick does not delete `.slicer-recovery/`. Old snapshots have no expiry and
   can be removed manually, but cannot be automatically recovered after their
   original checkout is removed.
